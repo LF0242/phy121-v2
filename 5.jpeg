@@ -1,0 +1,869 @@
+const PHY121_DATA = {
+  homeworks: [
+    {
+      id: 1,
+      label: "HW 1",
+      topic: "Mechanical Waves",
+      folder: "HW1_solns_PHY121",
+      pages: 4,
+      problems: [
+        {
+          num: 1,
+          title: "Reading Wave Graphs",
+          summary: "Extract period, wavelength, amplitude, frequency, and wave speed from position-time and position-displacement graphs. Then write the wave equation.",
+          answer: "T = 10s, λ = 20cm, A = 4cm, f = 0.1Hz, v = 2cm/s. Equation: y = (4cm)sin[2π(0.1Hz)t + (2π/20cm)x]",
+          keyEqs: ["v = λf", "f = 1/T", "y = A sin(2πft ± 2πx/λ)"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Wave Pulses Meeting on a String",
+          summary: "Two pulses travel toward each other on the same string (same wave speed). Find where they meet using kinematics.",
+          answer: "v = √(T/μ) = 158 m/s. Pulse 1 at 5.26m when Pulse 2 starts. They meet at x = 2.63m.",
+          keyEqs: ["v = √(T/μ)", "x = vt"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Tension from Wave Equation",
+          summary: "Given y = (0.021m)sin[25t − 2x], extract A, f, λ, v, and find string tension given linear density.",
+          answer: "A=0.021m, f=3.98Hz, λ=3.14m, v=12.5m/s, T=v²(m/L)=2.5N",
+          keyEqs: ["v = λf", "v = √(T/μ)", "T = v²μ"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Wave Speed in Steel Wire",
+          summary: "Given cross-section area, tension, and density of steel, find wave speed. Use density to find linear mass density μ = ρA.",
+          answer: "μ = ρA, so v = √(T/ρA) = 21.2 m/s",
+          keyEqs: ["v = √(T/μ)", "μ = ρA"],
+          pages: [4]
+        }
+      ]
+    },
+    {
+      id: 2,
+      label: "HW 2",
+      topic: "Sound & Doppler Effect",
+      folder: "HW2_solns_PHY121Copy",
+      pages: 5,
+      problems: [
+        {
+          num: 1,
+          title: "Ultrasonic Ruler & Moving Truck",
+          summary: "Use speed of sound formula (v = √(γRT/m)) to find sound speed at 56°C, then use travel time to find truck speed.",
+          answer: "v_sound = 363.9 m/s. x = 21.8m. v_truck = x/t₀ = 5.46 m/s",
+          keyEqs: ["v_sound = √(γRT/m)", "T(K) = T(°C) + 273"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Equal Intensity Points",
+          summary: "Two point sources with P₁ = 4P₂. Find position x where I₁ = I₂. Use I = P/(4πr²) and set equal.",
+          answer: "x = 2x₂/3 = 82m  OR  x = 2x₂ = 246m",
+          keyEqs: ["I = P/(4πr²)", "I₁ = I₂ → solve for x"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Doppler — Moving Observers & Sources",
+          summary: "Two ambulances moving toward each other. Find observed frequency in reflector frame and source frame.",
+          answer: "f₀ = fₛ(v+vB)/(v−vA) = 1.58×10³ Hz (reflector frame). f₀ = 2.16×10³ Hz (source frame).",
+          keyEqs: ["f₀ = fₛ(v ± v₀)/(v ∓ vₛ)"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Destructive & Constructive Interference",
+          summary: "Two speakers at L₁=18.3m and L₂=19.5m. ΔL=1.2m. Find lowest destructive and constructive interference frequencies.",
+          answer: "fmin_dest = v/(2ΔL) = 142.9Hz. 2nd: 428.7Hz. fmin_const = v/ΔL = 285.8Hz. 2nd: 571.6Hz.",
+          keyEqs: ["Destructive: ΔL = λ/2, 3λ/2...", "Constructive: ΔL = λ, 2λ...", "f = v/λ"],
+          pages: [4]
+        },
+        {
+          num: 5,
+          title: "Beat Frequency",
+          summary: "Car 1 parked (fs=395Hz), Car 2 moving at 12m/s. Find beat frequency heard by bystander.",
+          answer: "f₂_observed = fs(v/(v−vs)) = 409.3Hz. fbeat = |409.3 − 395| = 14.3 Hz",
+          keyEqs: ["f₀ = fₛ(v/(v−vₛ))", "fbeat = |f₁ − f₂|"],
+          pages: [5]
+        }
+      ]
+    },
+    {
+      id: 3,
+      label: "HW 3",
+      topic: "Harmonics & Coulomb's Law",
+      folder: "HW3_solns_PHY121Copy",
+      pages: 7,
+      problems: [
+        {
+          num: 1,
+          title: "String Harmonics — Matching Frequencies",
+          summary: "String A (length L) and String B (length 4L), same tension and μ. Which harmonic of B matches A's 1st, 2nd, 3rd?",
+          answer: "a) B's 4th harmonic. b) B's 8th harmonic. c) B's 12th (out of range 1-8, so NONE).",
+          keyEqs: ["fₙ = nv/2L", "v = √(T/μ) same for both"],
+          pages: [1, 2]
+        },
+        {
+          num: 2,
+          title: "4th Harmonic — Find Hanging Mass",
+          summary: "String in 4th harmonic at f=120Hz, L=1.2m, μ=1.6×10⁻³ kg/m. Find hanging mass m (tension T=mg).",
+          answer: "v = Lf/2 = 72m/s (4th harmonic). T = v²μ = mg → m = μL²f²/(4g) = 0.85 kg",
+          keyEqs: ["fₙ = nv/2L → v = 2Lf/n", "T = mg", "T = v²μ"],
+          pages: [3]
+        },
+        {
+          num: 3,
+          title: "Two Pipes — Open & Closed",
+          summary: "Pipe A (open-open, 3rd harmonic, L=1.5m) and Pipe B (closed-open, 2nd lowest harmonic = 3rd harmonic). Find node location and fundamental of B.",
+          answer: "LB = LA/2 = 0.75m. Node at x = (1/3)LA = 0.5m. Fundamental of B: f₁ = v/(2LA) = 114 Hz",
+          keyEqs: ["Open-open: fₙ = nv/2L", "Closed-open: fₙ = nv/4L (odd n)"],
+          pages: [4]
+        },
+        {
+          num: 4,
+          title: "Coulomb's Law — Equilateral Triangle",
+          summary: "Three +q charges at corners of equilateral triangle (d=1×10⁻⁶m). Find net force on one charge using vector addition.",
+          answer: "|F| = 3.98×10⁻¹⁶ N at 210° from +x axis (toward opposite corner)",
+          keyEqs: ["F = kq²/d²", "Add F vectors using components"],
+          pages: [5]
+        },
+        {
+          num: 5,
+          title: "Equilibrium Charge Position",
+          summary: "q₁=q and q₂=4q on x-axis (L=1mm apart). Place q₃ so all charges are in equilibrium.",
+          answer: "a) x = L/3 = 0.33mm from q₁. b) q₃ = −4e/9 = −7.1×10⁻²⁰ C (physically impossible — Dr. Cannaday needs better numbers!)",
+          keyEqs: ["Fnet = 0 → kq₁q₃/x² = kq₂q₃/(L−x)²"],
+          pages: [6]
+        },
+        {
+          num: 6,
+          title: "Electron Centripetal Acceleration",
+          summary: "Electron orbits helium nucleus (Z=2 protons) at r=2.65×10⁻¹¹m. Electrostatic force = centripetal force.",
+          answer: "ac = 2ke²/(mₑr²) = 7.19×10²³ m/s²",
+          keyEqs: ["F = kq₁q₂/r² = mₑaC", "aC = 2ke²/(mₑr²)"],
+          pages: [7]
+        }
+      ]
+    },
+    {
+      id: 4,
+      label: "HW 4",
+      topic: "Electric Fields",
+      folder: "HW4_solutions_PHY121_2026",
+      pages: 6,
+      problems: [
+        {
+          num: 1,
+          title: "Where Does E = 0?",
+          summary: "q₁=−5e at x=0, q₂=+2e at x=L=4mm. Find the point where net electric field is zero. Must be at x > L (to the right of both charges).",
+          answer: "E₁=E₂ → 5/x² = 2/(x−L)² → x = L/(1−√(2/5)) = 10.9mm",
+          keyEqs: ["E = kq/r²", "For x>L: E₁−E₂=0"],
+          pages: [1, 2]
+        },
+        {
+          num: 2,
+          title: "E Field at Center of Square",
+          summary: "Four charges on corners of square (a=12mm): +q, −2q, +2q, −q. Find net E at center P.",
+          answer: "Ex cancels → 0. Ey = k·2q·sin45°/(a²/2) × 4 terms. Enet = 7.06×10⁸ N/C in +ŷ direction",
+          keyEqs: ["E = kq/r²", "Add components: Ex, Ey separately"],
+          pages: [3]
+        },
+        {
+          num: 3,
+          title: "Electron in Parallel Plate Capacitor",
+          summary: "Electron (v₀=0) accelerates through parallel plate capacitor (σ=1.8×10⁻⁷ C/m², d=1.5×10⁻²m). Find final speed.",
+          answer: "E=σ/ε₀, F=eE=mₑa, v=√(2ad) = 1.04×10⁷ m/s",
+          keyEqs: ["E = σ/ε₀", "F = qE = ma", "v² = 2ad"],
+          pages: [4]
+        },
+        {
+          num: 4,
+          title: "Charge from Energy & Potential",
+          summary: "Particle loses KE from 9520eV to 7060eV moving from VA=−55V to VB=+27V. Find charge q.",
+          answer: "ΔKE = −2460eV. ΔKE = −ΔEPE → ΔEPE = +2460eV. q = ΔEPE/ΔV = 2460eV/82V = +30e",
+          keyEqs: ["ΔKE = −ΔEPE", "ΔV = ΔEPE/q", "1eV = 1.602×10⁻¹⁹ J"],
+          pages: [5]
+        }
+      ]
+    },
+    {
+      id: 5,
+      label: "HW 5",
+      topic: "Electric Potential & Capacitors",
+      folder: "HW5_solns_PHY121_2026",
+      pages: 7,
+      problems: [
+        {
+          num: 1,
+          title: "Potential at Center of Charge Array",
+          summary: "Rectangle of charges: corners ±2q, ±q; midpoints ±4q₂. V at center P using V=kq/r (scalar addition).",
+          answer: "Corner charges cancel (V=0). Two midpoint charges: V = 2k(4q₂)/(a/2) = 16kq₂/a = 2.21×10⁶ V",
+          keyEqs: ["V = kq/r", "V is scalar — add directly"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Conservation of Energy with Point Charges",
+          summary: "Charged particle (m=7.24×10⁻³kg, v₀=6.5m/s, q) between two charges. How far does it travel before stopping?",
+          answer: "KE₀ + EPE₀ = EPEf → solve for xf = 0.011m. Distance = x₀ − xf = 0.034m",
+          keyEqs: ["KE + EPE = const", "EPE = kq₁q₂/r"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Potential Differences in Uniform E Field",
+          summary: "E = 3600 N/C in +y. Three points A, B, C. Find VAB, VBC, VCA using ΔV = −E·Δs.",
+          answer: "VA−VB = 0 (perpendicular). VB−VC = 290V. VC−VA = −290V",
+          keyEqs: ["ΔV = −E·Δs·cos θ"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Parallel Plate Capacitor Charge & Energy",
+          summary: "PPC: area=7cm², d=1mm, V=600V, κ=1 (air). Find q and stored energy.",
+          answer: "C = ε₀A/d = 4.34×10⁻¹¹ F. q = CV = 2.61×10⁻⁸ C. U = ½CV² = 7.8×10⁻⁶ J",
+          keyEqs: ["C = κε₀A/d", "q = CV", "U = ½CV²"],
+          pages: [4]
+        },
+        {
+          num: 5,
+          title: "Maximum Energy Before Dielectric Breakdown",
+          summary: "Capacitor fails when E > 2×10⁵ N/C. Find max energy stored.",
+          answer: "C = 8.27×10⁻¹⁰ F. Vmax = E_max·d = 400V. U_max = ½CV²_max = 6.61×10⁻⁵ J",
+          keyEqs: ["Vmax = Emax·d", "U = ½CV²"],
+          pages: [5]
+        },
+        {
+          num: 6,
+          title: "Resistance with Temperature Dependence",
+          summary: "Tungsten wire, heated to 1320°C. Find resistance using ρ=ρ₀(1+αΔT).",
+          answer: "ρ = 5.6×10⁻⁸(1 + 4.5×10⁻³·1300) = 3.84×10⁻⁷ Ω·m. R = ρL/A = 3.68 Ω",
+          keyEqs: ["ρ = ρ₀(1 + αΔT)", "R = ρL/A"],
+          pages: [6]
+        },
+        {
+          num: 7,
+          title: "Two Wires in Series — Voltage Drop",
+          summary: "Wire A (ρ=2×10⁻⁵, r=0.5mm) and Wire B (ρ=1×10⁻⁶, r=0.25mm), I=2A, L=1m each. Total voltage drop and power.",
+          answer: "RA=25Ω, RB=5.1Ω. VA=5V, VB=10.2V. V_total=15.2V. P=IV=30.4W",
+          keyEqs: ["R = ρL/A", "V = IR", "P = IV"],
+          pages: [7]
+        }
+      ]
+    },
+    {
+      id: 6,
+      label: "HW 6",
+      topic: "Circuits & RC Circuits",
+      folder: "HW6_solns_PHY121_2026",
+      pages: 6,
+      problems: [
+        {
+          num: 1,
+          title: "Complex Resistor Network",
+          summary: "Multiple resistors in series/parallel combinations. Simplify step by step to find Req, I, and P.",
+          answer: "Req = 4.62Ω. I = E/Req = 2.61A. P = IV = 31.3W",
+          keyEqs: ["Series: Req = R₁+R₂+...", "Parallel: 1/Req = 1/R₁+1/R₂+...", "P = IV"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Multi-Branch Circuit — Finding Voltages",
+          summary: "R₁=20Ω, R₂=15Ω, R₃=12Ω, R₄=10Ω, R₅=12Ω in mixed network. E=45V. Find I, V₁, V₂.",
+          answer: "Req=25.1Ω. I=1.79A. V₁=I·R₁=35.7V. V₂=E−V₁=9.1V",
+          keyEqs: ["Simplify network step-by-step", "V = IR"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Kirchhoff's Rules — Two Loops",
+          summary: "Multi-battery circuit: E₁=6V, R=80Ω, R₂=30Ω, I₃=0.1A known. Find E₂ and all currents.",
+          answer: "Junction: I=I₂+I₃. Left loop: E₁−IR−E₂=0. Right loop: E₂−I₂R₂=0. Solving: I₁=0.0375A, E₂=3.17V, I₂=0.0625A",
+          keyEqs: ["Junction rule: ΣI_in = ΣI_out", "Loop rule: ΣV = 0"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Capacitor Network",
+          summary: "Capacitors C₁–C₅ in mixed network, E=10V. Find Ceq and charge on C₁.",
+          answer: "Ceq = 16nF. q_C1 = C₁·V = 100nC. q_Ceq = 160nC",
+          keyEqs: ["Series: 1/C = 1/C₁+1/C₂", "Parallel: C = C₁+C₂", "q = CV"],
+          pages: [5]
+        },
+        {
+          num: 5,
+          title: "RC Circuit — Time to Charge",
+          summary: "Capacitor charges to 80% of max charge. How many time constants does this take?",
+          answer: "q(t) = q₀(1−e^{−t/RC}). 0.8 = 1−e^{−t/RC} → e^{−t/RC}=0.2 → t = RC·ln(5) = 1.609τ",
+          keyEqs: ["q(t) = q₀(1 − e^{−t/RC})", "τ = RC"],
+          pages: [6]
+        }
+      ]
+    },
+    {
+      id: 7,
+      label: "HW 7",
+      topic: "Magnetic Forces & Fields",
+      folder: "HW7_solns_PHY121S26",
+      pages: 8,
+      problems: [
+        {
+          num: 1,
+          title: "Force on Moving Charge in B Field",
+          summary: "Proton (q=2×10⁻⁵, v=4.2×10³m/s) in B field with Bx=0.048T, By=0.065T. Find force magnitude and direction.",
+          answer: "|B|=0.0808T. F=qvB·sin90°=0.00679N. Angle using RHR.",
+          keyEqs: ["F = qvB sinθ", "Use RHR for direction"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Proton or Electron? Circular Motion",
+          summary: "Particle circles to the right inside B field. Identify particle type and find B. If KE doubles, does period change?",
+          answer: "Circles right → electron (negative charge). B = mₑ/(qT/π). Period T = 2πm/(qB) is independent of v — doesn't change with 2×KE.",
+          keyEqs: ["F = qvB = mv²/r", "T = 2πm/(qB)", "r = mv/(qB)"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Force on Current-Carrying Wire",
+          summary: "Wire (m=0.0241g, d=2.56m, B=56.3mT, I=9.13mA) turned on. Find force, acceleration, and velocity after t=61.1ns.",
+          answer: "F=ILB=1.32×10⁻⁵N. a=F/m=0.548m/s². v=at=0.033m/s to the left",
+          keyEqs: ["F = ILB sinθ", "F = ma", "v = at"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Wire on Strings in Equilibrium",
+          summary: "Horizontal wire (L=0.2m, m=0.08kg, I=42A) hanging on two strings in B=0.07T field. Find string angle θ.",
+          answer: "FB=ILB=0.588N horizontal. mg vertical. tan θ = FB/mg. θ = 36.9°. T = FB/sinθ = 0.98N",
+          keyEqs: ["FB = ILB sinθ", "ΣFx=0, ΣFy=0", "tan θ = FB/mg"],
+          pages: [4, 5]
+        },
+        {
+          num: 5,
+          title: "Two Circular Loops — Cancel B at Center",
+          summary: "Loop 1 (N₁=140, r₁=0.015m, I₁=?) and Loop 2 (N₂=180, r₂=0.023m). Find I₂ so B_net=0 at center.",
+          answer: "B₁=μ₀N₁I₁/(2r₁). To cancel: B₁=B₂ → I₂=N₁I₁r₂/(N₂r₁)=8.54A, counterclockwise",
+          keyEqs: ["B = μ₀NI/(2r)", "Set B₁ = B₂"],
+          pages: [6]
+        },
+        {
+          num: 6,
+          title: "Force Between Parallel Wires",
+          summary: "Wire 1 (I₁=15A up), Wire 2 (I₂=7A up), d=0.065m apart. Find force on 1.5m of Wire 2.",
+          answer: "B₁=μ₀I₁/(2πd)=4.62×10⁻⁵T. F=I₂LB₁=4.85×10⁻⁴N attractive (same direction currents)",
+          keyEqs: ["B = μ₀I/(2πd)", "F = I₂LB"],
+          pages: [7]
+        },
+        {
+          num: 7,
+          title: "Point Where B = 0 Between Two Wires",
+          summary: "I₁ and I₂=4I₁, d=1m apart. Find where B_net=0 (only possible between them when currents same direction).",
+          answer: "B₁=B₂ → μ₀I₁/(2πx) = μ₀(4I₁)/(2π(d−x)) → d−x=4x → x=d/5=0.2m",
+          keyEqs: ["B = μ₀I/(2πr)", "Set B₁=B₂, solve for x"],
+          pages: [8]
+        }
+      ]
+    },
+    {
+      id: 8,
+      label: "HW 8",
+      topic: "Electromagnetic Induction",
+      folder: "HW8_solns_PHY121S26",
+      pages: 6,
+      problems: [
+        {
+          num: 1,
+          title: "Power from Motional EMF",
+          summary: "Rod (L=0.9m) moves at v=3.5m/s in B=1.2T. Induced current Iind=0.04A. Find power the hand must supply.",
+          answer: "ε=BvL=3.78V. P=Iε=0.04×3.78=0.151W. This power comes from the work the hand does.",
+          keyEqs: ["ε = BvL", "P = Iε = IV"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Speed Needed to Light a Bulb",
+          summary: "R=240Ω bulb, B=0.4T, L=0.6m. What speed v lights the bulb at P=250mW?",
+          answer: "P=ε²/R → ε=√(PR)=7.75V. ε=BLv → v=ε/(BL)=32.3m/s",
+          keyEqs: ["ε = BLv", "P = ε²/R"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Faraday's Law — Changing B Field",
+          summary: "Loop (0.35×0.55m, N=1) in B=2T at θ=65°. B drops to 0 in Δt=0.45s. Find ε. Then find ΔA/Δt needed for same ε with constant B.",
+          answer: "a) Φ=BAcosθ=0.171T·m². ε=ΔΦ/Δt=0.380V. b) ε=B·ΔA/Δt → ΔA/Δt=0.190m²/s",
+          keyEqs: ["Φ = BA cosθ", "ε = −NΔΦ/Δt"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "EMF from Solenoid in Changing B",
+          summary: "Solenoid (R=5cm, r=2.5mm, ρ=1.69×10⁻⁸). Current I=10A creates B. Find induced EMF and current.",
+          answer: "ε = NΔΦ/Δt = NBA/Δt. Use Ohm's law: I_induced = ε/R",
+          keyEqs: ["ε = NΔΦ/Δt", "I = ε/R", "B = μ₀nI"],
+          pages: [4]
+        },
+        {
+          num: 5,
+          title: "Lenz's Law — Direction of Induced Current",
+          summary: "B field out of page is decreasing. Find direction of induced current using Lenz's Law.",
+          answer: "Flux is decreasing → induced B must maintain flux (out of page) → by RHR, induced current is counterclockwise",
+          keyEqs: ["Lenz's Law: induced current opposes change in flux", "RHR for current → B direction"],
+          pages: [5]
+        },
+        {
+          num: 6,
+          title: "Coil in Changing B — Find B",
+          summary: "Coil (N=1850, R=45Ω, r=1.3cm), B changes. Given charge q=8.87×10⁻³C flows, find B.",
+          answer: "q = NΔΦ/R = NBA/R → B = qR/(NA) = 0.4T",
+          keyEqs: ["q = NΔΦ/R = NBA/R", "A = πr²"],
+          pages: [6]
+        }
+      ]
+    },
+    {
+      id: 9,
+      label: "HW 9",
+      topic: "EM Waves & Polarization",
+      folder: "HW9_solns_PHY121F26",
+      pages: 5,
+      problems: [
+        {
+          num: 1,
+          title: "FM Radio Wavelength Range",
+          summary: "FM band: 88–108 MHz. Find wavelength range. All EM waves travel at c=3×10⁸m/s.",
+          answer: "λ = c/f. λ_min = 3×10⁸/108×10⁶ = 2.78m. λ_max = 3×10⁸/88×10⁶ = 3.41m. Range: 2.78–3.41m",
+          keyEqs: ["c = λf = 3×10⁸ m/s"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Light & Sound Round Trips",
+          summary: "Light and sound start at same place/time. Light makes n round trips while sound makes 2 round trips. Find n.",
+          answer: "Equal time: 2d/vs = 2nd/c → n = c/vs = 3×10⁸/343 = 8.75×10⁵ round trips",
+          keyEqs: ["t = 2d/v (round trip)"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "EM Wave Intensity & Field Amplitude",
+          summary: "Radio tower: P=50kW, find intensity at 1.3cm (1.3×10⁻² m) and E field amplitude.",
+          answer: "S=P/(4πr²)=1.3×10⁴ W/m². S=cε₀E² → E=√(S/cε₀)=0.12V/m... (check units)",
+          keyEqs: ["S = P/(4πr²)", "S = cε₀E²"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Doppler Shift of Light from Galaxy",
+          summary: "Galaxy regions A and B moving at different speeds. fs=6.2×10¹⁴Hz. Find observed frequencies and wavelengths.",
+          answer: "Region A: vrel=1.2×10⁵m/s. fA=fs(1−vrel/c)=6.175×10¹⁴Hz → λA=485.8nm. Region B: λB=487.1nm",
+          keyEqs: ["f₀ = fₛ(1 − v/c) for recession"],
+          pages: [4]
+        },
+        {
+          num: 5,
+          title: "Polarization — Two Polarizers",
+          summary: "Unpolarized light through two polarizers. S₂=0 at what angle between polarizer axes? Given graph, find intensity at a specific angle.",
+          answer: "S₂=0 when θ=90°. From graph S=0 at θ=160°. So polarizer 2 at 160°−90°=70°. S₂=S₀cos²(20°)×0.5=0.442S₀",
+          keyEqs: ["Unpolarized → ½S₀ after 1st polarizer", "S = S₀cos²θ (Malus's Law)"],
+          pages: [5]
+        }
+      ]
+    },
+    {
+      id: 10,
+      label: "HW 10",
+      topic: "Refraction & Mirrors",
+      folder: "HW10_solns_PHY121F26",
+      pages: 7,
+      problems: [
+        {
+          num: 1,
+          title: "Optical Fiber Critical Angle",
+          summary: "Fiber: n₁=1.58, n₂=1.53. Find critical angle, then max acceptance angle for light entering fiber from air.",
+          answer: "θc=sin⁻¹(n₂/n₁)=75.6°. θ₂=90°−θc=14.4°. Snell's: sinθ=n₁sinθ₂ → θ=23.2°",
+          keyEqs: ["θc = sin⁻¹(n₂/n₁)", "n₁sinθ₁ = n₂sinθ₂"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Light Through Layered Materials",
+          summary: "Light through 4 layers (n=1.30, 1.40, 1.32, 1.45). Enters at θ=40.1°. Find exit angle.",
+          answer: "Use Snell's at each interface, OR shortcut: n₁sinθ₁=n₄sinθ₄ directly. n₁sin40.1°=n₄sinθ₄ → θ₄=35.3°",
+          keyEqs: ["n₁sinθ₁ = n₄sinθ₄ (skip layers)"],
+          pages: [2]
+        },
+        {
+          num: 3,
+          title: "Dispersion in a Prism",
+          summary: "Prism with θ=60°. nred=1.662, nviolet=1.698. Find exit angles for red and violet light.",
+          answer: "Red: θ₁=31.4°, geometry θ₂=28.6°, exit θ=52°. Violet: θ₁=30.7°, θ₂=29.3°, exit θ=56°. Angular spread=4°",
+          keyEqs: ["Snell's at each surface", "Geometry: θ₃=60°−θ₂"],
+          pages: [3]
+        },
+        {
+          num: 4,
+          title: "Brewster's Angle",
+          summary: "Fully polarized reflection at water surface (n=1.36). Find Brewster's angle and distance d from wall.",
+          answer: "θB=tan⁻¹(n₂/n₁)=tan⁻¹(1.36)=56.8°. d=h·tanθB=0.476·tan56.8°=0.728m",
+          keyEqs: ["tan θB = n₂/n₁", "d = h·tan θB"],
+          pages: [4]
+        },
+        {
+          num: 5,
+          title: "Concave Mirror — Image Properties",
+          summary: "Concave mirror: f=8cm, s₀=5cm. Find image distance, magnification. Is image real/virtual, upright/inverted?",
+          answer: "1/si=1/f−1/s₀=1/8−1/5 → si=−13.3cm (virtual). m=−si/s₀=+2.67 (upright, magnified)",
+          keyEqs: ["1/f = 1/sₒ + 1/sᵢ", "m = −sᵢ/sₒ"],
+          pages: [5]
+        },
+        {
+          num: 6,
+          title: "Convex Mirror — Image Distance",
+          summary: "Convex mirror: f=−12cm, s₀=? Find si. Image is real since si > 0.",
+          answer: "si=37.3cm (real, inverted). m=−si/s₀ (inverted → negative m)",
+          keyEqs: ["1/f = 1/sₒ + 1/sᵢ", "Convex: f < 0"],
+          pages: [6]
+        },
+        {
+          num: 7,
+          title: "Two-Lens System",
+          summary: "Object at d₀=12cm from Lens 1 (f=9cm). Lens 2 is 18cm away. Find final image and total magnification.",
+          answer: "Image 1: di1=36cm (behind L1), becomes object for L2 at d₀2=−18cm. di2=−45cm. m_total=m₁×m₂=0.75× (inverted)",
+          keyEqs: ["Apply mirror eq twice", "m_total = m₁ × m₂"],
+          pages: [7]
+        }
+      ]
+    },
+    {
+      id: 11,
+      label: "HW 11",
+      topic: "Mirrors (Unsolved)",
+      folder: "HW11",
+      pages: 2,
+      unsolved: true,
+      problems: [
+        {
+          num: 1,
+          title: "Laser Between Two Parallel Mirrors",
+          summary: "Two parallel mirrors, 3cm apart, 17cm long. Laser directed at top mirror from left edge of bottom. Find min angle to hit only top mirror, and min angle to hit each mirror only once.",
+          answer: "Unsolved — use: tan θ = d/L. For (a) beam must clear gap in one reflection. For (b) angle so exactly 1 bounce per mirror.",
+          keyEqs: ["tan θ = d/L", "Geometry of reflections"],
+          pages: [1]
+        },
+        {
+          num: 2,
+          title: "Ray Tracing for Two Scenarios",
+          summary: "Use ray tracing to find image of arrow in two given optical setups.",
+          answer: "Unsolved — draw 3 principal rays: (1) parallel→through F, (2) through C→reflects back, (3) through F→parallel.",
+          keyEqs: ["Principal ray rules for mirrors"],
+          pages: [1]
+        },
+        {
+          num: 3,
+          title: "Convex vs Concave Mirror Comparison",
+          summary: "a) Convex mirror f=−27cm, s₀=9cm. Find m, real/virtual, upright/inverted, size. b) Same for concave f=+27cm.",
+          answer: "Unsolved — use 1/si=1/f−1/s₀. m=−si/s₀. Check sign of si for real/virtual.",
+          keyEqs: ["1/f = 1/sₒ + 1/sᵢ", "m = −sᵢ/sₒ", "Convex: f<0, Concave: f>0"],
+          pages: [2]
+        },
+        {
+          num: 4,
+          title: "Second Object on Convex Mirror",
+          summary: "Object at 14cm left of convex mirror, image 7cm right. Second object gives m₂ = m₁/2. Find new object distance.",
+          answer: "Unsolved — find f from first setup, then use m₂=m₁/2 with mirror eq to find new s₀.",
+          keyEqs: ["1/f = 1/sₒ + 1/sᵢ", "m = −sᵢ/sₒ"],
+          pages: [2]
+        },
+        {
+          num: 5,
+          title: "Radius of Curvature — Makeup Mirror",
+          summary: "Concave mirror: virtual image 2× the object size when s₀=14cm. Find radius of curvature.",
+          answer: "Unsolved — m=+2 → si=−28cm. 1/f=1/14+1/(−28) → f=28cm. R=2f=56cm",
+          keyEqs: ["m = 2 → sᵢ = −2sₒ", "1/f = 1/sₒ + 1/sᵢ", "R = 2f"],
+          pages: [2]
+        }
+      ]
+    }
+  ],
+
+  equations: [
+    {
+      category: "Waves",
+      color: "#3b82f6",
+      items: [
+        { name: "Wave Speed", eq: "v = λf", vars: "λ = wavelength (m), f = frequency (Hz)" },
+        { name: "Wave on String", eq: "v = √(T/μ)", vars: "T = tension (N), μ = linear density (kg/m)" },
+        { name: "Wave Equation (+x)", eq: "y = A sin(2πft − 2πx/λ)", vars: "A = amplitude, traveling in +x" },
+        { name: "Wave Equation (−x)", eq: "y = A sin(2πft + 2πx/λ)", vars: "traveling in −x direction" },
+        { name: "Frequency", eq: "f = 1/T", vars: "T = period (s)" },
+        { name: "Linear Density", eq: "μ = m/L = ρA", vars: "ρ = density, A = cross-section area" }
+      ]
+    },
+    {
+      category: "Sound & Doppler",
+      color: "#8b5cf6",
+      items: [
+        { name: "Speed of Sound", eq: "v = √(γRT/M)", vars: "γ=7/5 air, R=1.38×10⁻²³, M=molecular mass (kg)" },
+        { name: "Doppler Effect", eq: "f₀ = fₛ(v ± v₀)/(v ∓ vₛ)", vars: "+ when moving toward, − when moving away" },
+        { name: "Beat Frequency", eq: "fbeat = |f₁ − f₂|", vars: "" },
+        { name: "Intensity (Point)", eq: "I = P/(4πr²)", vars: "P = power (W), r = distance (m)" },
+        { name: "Open Pipe Harmonics", eq: "fₙ = nv/2L", vars: "n = 1,2,3,... (all harmonics)" },
+        { name: "Closed Pipe Harmonics", eq: "fₙ = nv/4L", vars: "n = 1,3,5,... (odd only)" },
+        { name: "Destructive Interference", eq: "ΔL = λ/2, 3λ/2, ...", vars: "Half-integer multiples of λ" },
+        { name: "Constructive Interference", eq: "ΔL = 0, λ, 2λ, ...", vars: "Integer multiples of λ" }
+      ]
+    },
+    {
+      category: "Electric Fields & Forces",
+      color: "#f59e0b",
+      items: [
+        { name: "Coulomb's Law", eq: "F = kq₁q₂/r²", vars: "k = 8.99×10⁹ N·m²/C²" },
+        { name: "Electric Field", eq: "E = kq/r²", vars: "Field from point charge at distance r" },
+        { name: "Parallel Plate E", eq: "E = σ/ε₀", vars: "σ = surface charge density (C/m²)" },
+        { name: "Force on Charge", eq: "F = qE", vars: "" },
+        { name: "E Field Vector Sum", eq: "Ē_net = ΣĒᵢ", vars: "Add x and y components separately" }
+      ]
+    },
+    {
+      category: "Electric Potential & Energy",
+      color: "#10b981",
+      items: [
+        { name: "Electric Potential", eq: "V = kq/r", vars: "Scalar — add directly (no vectors!)" },
+        { name: "Potential Difference", eq: "ΔV = −E·Δs·cosθ", vars: "θ between E and displacement" },
+        { name: "Electric PE", eq: "U = qV = kq₁q₂/r", vars: "" },
+        { name: "Conservation of Energy", eq: "KE + EPE = constant", vars: "ΔKE = −ΔEPE" },
+        { name: "Electron-Volt", eq: "1 eV = 1.602×10⁻¹⁹ J", vars: "" }
+      ]
+    },
+    {
+      category: "Capacitors & Circuits",
+      color: "#ef4444",
+      items: [
+        { name: "Capacitance", eq: "C = Q/V = κε₀A/d", vars: "κ = dielectric constant, ε₀=8.85×10⁻¹² F/m" },
+        { name: "Energy Stored", eq: "U = ½CV² = Q²/2C", vars: "" },
+        { name: "Series Capacitors", eq: "1/Ceq = 1/C₁ + 1/C₂ + ...", vars: "Same charge, voltages add" },
+        { name: "Parallel Capacitors", eq: "Ceq = C₁ + C₂ + ...", vars: "Same voltage, charges add" },
+        { name: "Ohm's Law", eq: "V = IR", vars: "R = resistance (Ω)" },
+        { name: "Resistance", eq: "R = ρL/A", vars: "ρ = resistivity (Ω·m)" },
+        { name: "Temp Dependence", eq: "ρ = ρ₀(1 + αΔT)", vars: "α = temperature coefficient" },
+        { name: "Power", eq: "P = IV = I²R = V²/R", vars: "" },
+        { name: "Series Resistors", eq: "Req = R₁ + R₂ + ...", vars: "Same current" },
+        { name: "Parallel Resistors", eq: "1/Req = 1/R₁ + 1/R₂ + ...", vars: "Same voltage" },
+        { name: "Kirchhoff Junction", eq: "ΣI_in = ΣI_out", vars: "Current conservation" },
+        { name: "Kirchhoff Loop", eq: "ΣV = 0", vars: "Voltage around any closed loop" },
+        { name: "RC Charging", eq: "q(t) = q₀(1 − e^{−t/RC})", vars: "τ = RC = time constant" }
+      ]
+    },
+    {
+      category: "Magnetic Fields & Forces",
+      color: "#06b6d4",
+      items: [
+        { name: "Force on Moving Charge", eq: "F = qvB sinθ", vars: "Use Right-Hand Rule for direction" },
+        { name: "Force on Wire", eq: "F = ILB sinθ", vars: "Current-carrying wire in field B" },
+        { name: "Circular Orbit Radius", eq: "r = mv/(qB)", vars: "Charged particle in B field" },
+        { name: "Period of Orbit", eq: "T = 2πm/(qB)", vars: "Independent of speed v!" },
+        { name: "B — Long Wire", eq: "B = μ₀I/(2πr)", vars: "μ₀ = 4π×10⁻⁷ T·m/A" },
+        { name: "B — Circular Loop", eq: "B = μ₀NI/(2r)", vars: "B at center of N-turn loop" }
+      ]
+    },
+    {
+      category: "Electromagnetic Induction",
+      color: "#f97316",
+      items: [
+        { name: "Magnetic Flux", eq: "Φ = BA cosθ", vars: "θ between B and normal to area" },
+        { name: "Faraday's Law", eq: "ε = −NΔΦ/Δt", vars: "N = number of turns" },
+        { name: "Motional EMF", eq: "ε = BLv", vars: "Rod of length L moving at v in field B" },
+        { name: "Induced Charge", eq: "q = NΔΦ/R = NBA/R", vars: "" },
+        { name: "Lenz's Law", eq: "Induced I opposes ΔΦ", vars: "Use RHR to find direction" }
+      ]
+    },
+    {
+      category: "EM Waves & Optics",
+      color: "#a855f7",
+      items: [
+        { name: "Speed of Light", eq: "c = λf = 3×10⁸ m/s", vars: "All EM waves in vacuum" },
+        { name: "EM Intensity", eq: "S = cε₀E²", vars: "E = electric field amplitude" },
+        { name: "Snell's Law", eq: "n₁ sinθ₁ = n₂ sinθ₂", vars: "Refraction at interface" },
+        { name: "Critical Angle", eq: "θc = sin⁻¹(n₂/n₁)", vars: "Total internal reflection (n₁ > n₂)" },
+        { name: "Brewster's Angle", eq: "tan θB = n₂/n₁", vars: "Fully polarized reflected ray" },
+        { name: "Malus's Law", eq: "I = I₀ cos²θ", vars: "Intensity through polarizer" },
+        { name: "Unpolarized → Polarized", eq: "I₁ = I₀/2", vars: "After first polarizer" },
+        { name: "Doppler (Light)", eq: "f₀ = fₛ(1 − v/c)", vars: "For recession (redshift)" }
+      ]
+    },
+    {
+      category: "Mirrors & Lenses",
+      color: "#84cc16",
+      items: [
+        { name: "Mirror/Lens Equation", eq: "1/f = 1/sₒ + 1/sᵢ", vars: "f=focal length, sₒ=object, sᵢ=image" },
+        { name: "Magnification", eq: "m = −sᵢ/sₒ = hᵢ/hₒ", vars: "m<0 → inverted, |m|<1 → smaller" },
+        { name: "Focal Length (Mirror)", eq: "f = R/2", vars: "R = radius of curvature" },
+        { name: "Sign Conventions", eq: "Concave f>0, Convex f<0", vars: "Virtual image: sᵢ<0, real: sᵢ>0" },
+        { name: "Total Magnification", eq: "m_total = m₁ × m₂", vars: "For two-lens system" }
+      ]
+    }
+  ],
+
+  topics: [
+    {
+      id: "waves",
+      title: "Mechanical Waves",
+      hw: [1],
+      color: "#3b82f6",
+      icon: "〜",
+      concepts: [
+        { name: "Wave Equation", detail: "y = A sin(2πft ± 2πx/λ). Use + for −x direction, − for +x direction." },
+        { name: "Reading Graphs", detail: "From y-t graph: read T and A. From y-x graph: read λ. Then f=1/T, v=λf." },
+        { name: "Wave Speed on String", detail: "v = √(T/μ). Two pulses on same string → same speed. Meet in middle of remaining distance." },
+        { name: "μ from density", detail: "If given density ρ and area A: μ = ρA. Useful for solid rods/wires." }
+      ]
+    },
+    {
+      id: "sound",
+      title: "Sound & Doppler",
+      hw: [2],
+      color: "#8b5cf6",
+      icon: "))))",
+      concepts: [
+        { name: "Doppler Sign Convention", detail: "f₀ = fₛ(v ± v₀)/(v ∓ vₛ). Use + in numerator if observer moves TOWARD source. Use − in denominator if source moves TOWARD observer." },
+        { name: "Interference Conditions", detail: "Destructive: ΔL = λ/2, 3λ/2... Use m=1,3,5... Constructive: ΔL = 0, λ, 2λ... Use n=1,2,3..." },
+        { name: "Beat Frequency", detail: "fbeat = |f₁ − f₂|. One source parked, one moving: find each f₀, then subtract." },
+        { name: "Speed of Sound in Gas", detail: "v = √(γRT/M). Convert T to Kelvin! For air: γ=1.4, M=28.9 amu = 4.8×10⁻²⁶ kg." }
+      ]
+    },
+    {
+      id: "harmonics",
+      title: "Harmonics & Standing Waves",
+      hw: [3],
+      color: "#ec4899",
+      icon: "∿∿∿",
+      concepts: [
+        { name: "Open vs Closed Pipe", detail: "Open-open: fₙ=nv/2L, ALL harmonics. Closed-open: fₙ=nv/4L, ODD harmonics only (1st, 3rd, 5th...)." },
+        { name: "String Harmonics", detail: "fₙ=nv/2L. Two strings same T and μ → same v → ratio of frequencies = ratio of 1/L." },
+        { name: "Matching Harmonics", detail: "Set fA_n1 = fB_n2 and solve for n2. If n2 > max range, answer is NONE." },
+        { name: "Tension from Harmonic", detail: "From harmonic number n: v=2Lf/n. Then T=v²μ. If tension from hanging mass: T=mg → m=v²μ/g." }
+      ]
+    },
+    {
+      id: "efields",
+      title: "Electric Fields",
+      hw: [3, 4],
+      color: "#f59e0b",
+      icon: "⚡",
+      concepts: [
+        { name: "E Field Direction", detail: "Points AWAY from positive, TOWARD negative. At a point, draw arrows from each charge, then add as vectors." },
+        { name: "Where E = 0", detail: "Analyze each region (x<0, 0<x<L, x>L) using direction arrows. Only one region will allow cancellation." },
+        { name: "Vector Addition", detail: "Break each E into Ex and Ey. Sum separately. Then |E|=√(Ex²+Ey²), θ=tan⁻¹(Ey/Ex)." },
+        { name: "Coulomb Equilibrium", detail: "For charge to be in equilibrium: Fnet=0. Set up the force equation, then solve for x or q₃." }
+      ]
+    },
+    {
+      id: "potential",
+      title: "Electric Potential & Energy",
+      hw: [4, 5],
+      color: "#10b981",
+      icon: "V",
+      concepts: [
+        { name: "V is a Scalar", detail: "Unlike E, potential V adds algebraically. No direction needed. V = kq/r for point charges." },
+        { name: "ΔV Along Path", detail: "ΔV = −E·Δs·cosθ. Perpendicular to E → ΔV=0. Along E → ΔV=−EΔs. Against E → ΔV=+EΔs." },
+        { name: "Energy Conservation", detail: "KE₁+EPE₁=KE₂+EPE₂. If particle stops: KE₁=ΔEPE. EPE=kq₁q₂/r for point charges." },
+        { name: "Electron-Volt", detail: "1eV = 1.602×10⁻¹⁹ J. Work done moving charge through ΔV=1V. Convert to Joules before using in energy equations." }
+      ]
+    },
+    {
+      id: "capacitors",
+      title: "Capacitors",
+      hw: [5, 6],
+      color: "#f97316",
+      icon: "⊣⊢",
+      concepts: [
+        { name: "Series vs Parallel", detail: "Series: same Q, 1/Ceq=Σ1/Cᵢ. Parallel: same V, Ceq=ΣCᵢ. Opposite of resistors!" },
+        { name: "Max Energy (Breakdown)", detail: "Find Vmax = Emax·d first. Then Umax = ½CVmax²." },
+        { name: "Dielectric", detail: "κ multiplies C: C=κε₀A/d. E field inside: E=V/d=σ/(κε₀). Dielectric reduces E." },
+        { name: "Charge on Each Capacitor", detail: "Series: Q is same throughout. Parallel: Q=CV individually. Always start from Ceq and work backward." }
+      ]
+    },
+    {
+      id: "circuits",
+      title: "DC Circuits",
+      hw: [6],
+      color: "#ef4444",
+      icon: "⏚",
+      concepts: [
+        { name: "Simplification Strategy", detail: "Identify series and parallel groups. Collapse innermost first. Repeat outward. Draw each step." },
+        { name: "Kirchhoff's Rules", detail: "Junction: ΣI_in=ΣI_out. Loop: ΣV=0. Going through battery + to −: add EMF. Going through R with current: subtract IR. Set up equations, solve system." },
+        { name: "RC Time Constant", detail: "τ=RC. Charging: q=q₀(1−e^{−t/RC}). To reach x% charge: t=−RC·ln(1−x%)." },
+        { name: "Voltage Divider", detail: "Resistors in series share voltage: V₁=E·R₁/(R₁+R₂). Parallel resistors have same V." }
+      ]
+    },
+    {
+      id: "magnetism",
+      title: "Magnetic Forces & Fields",
+      hw: [7],
+      color: "#06b6d4",
+      icon: "B",
+      concepts: [
+        { name: "Right-Hand Rule (Force)", detail: "Point fingers in direction of v (or I), curl toward B → thumb points in force direction. For negative charge, flip direction." },
+        { name: "Circular Motion", detail: "F=qvB=mv²/r → r=mv/(qB). Period T=2πr/v=2πm/(qB). T is INDEPENDENT of v. Doubling KE doesn't change T." },
+        { name: "Wire Forces", detail: "F=ILBsinθ. Parallel wires: attract if same direction currents, repel if opposite. B from long wire: μ₀I/2πr." },
+        { name: "Where B=0", detail: "Between two wires (same direction current): B₁=B₂. μ₀I₁/(2πx) = μ₀I₂/(2π(d−x)). Solve for x." }
+      ]
+    },
+    {
+      id: "induction",
+      title: "Electromagnetic Induction",
+      hw: [8],
+      color: "#84cc16",
+      icon: "∮",
+      concepts: [
+        { name: "Faraday's Law", detail: "ε=−NΔΦ/Δt. Φ=BAcosθ. Change any of B, A, or θ to induce EMF. N=number of turns." },
+        { name: "Lenz's Law", detail: "Induced current OPPOSES the change in flux. B increasing outward → induced I creates B inward (clockwise by RHR). Never amplifies — always resists." },
+        { name: "Motional EMF", detail: "ε=BLv. Rod moving in B field. Power: P=BILv = ε²/R. The hand/force doing the pushing supplies this power." },
+        { name: "Induced Charge", detail: "q=NΔΦ/R. This formula works because q=∫I dt and ε=IR. Good for finding B from measured charge flow." }
+      ]
+    },
+    {
+      id: "emwaves",
+      title: "EM Waves & Polarization",
+      hw: [9],
+      color: "#a855f7",
+      icon: "≋",
+      concepts: [
+        { name: "All EM Waves", detail: "Travel at c=3×10⁸ m/s in vacuum. c=λf. Radio, light, X-rays — all same speed, different λ." },
+        { name: "Polarization", detail: "Unpolarized light through first polarizer → I₁=I₀/2. Through second at angle θ: I₂=I₁cos²θ (Malus's Law)." },
+        { name: "Crossed Polarizers", detail: "When θ=90° between polarizer axes, I=0. Max transmission at θ=0°." },
+        { name: "Doppler for Light", detail: "For recession: f₀=fₛ(1−v/c). For approach: f₀=fₛ(1+v/c). Redshift = recession." }
+      ]
+    },
+    {
+      id: "optics",
+      title: "Refraction & Optical Fibers",
+      hw: [10],
+      color: "#ec4899",
+      icon: "◈",
+      concepts: [
+        { name: "Snell's Law", detail: "n₁sinθ₁=n₂sinθ₂. Angles measured from NORMAL (perpendicular to surface). Light bends toward normal when entering denser medium." },
+        { name: "Critical Angle", detail: "θc=sin⁻¹(n₂/n₁). Only exists when n₁>n₂ (going from dense to less dense). Above θc: total internal reflection." },
+        { name: "Prism Dispersion", detail: "Different wavelengths have different n. Apply Snell's at each face. Use geometry: angles in triangle sum to 180°." },
+        { name: "Brewster's Angle", detail: "tanθB=n₂/n₁. Reflected ray is fully polarized. Transmitted ray is partially polarized." }
+      ]
+    },
+    {
+      id: "mirrors",
+      title: "Mirrors & Lenses",
+      hw: [10, 11],
+      color: "#84cc16",
+      icon: "◗",
+      concepts: [
+        { name: "Sign Convention", detail: "Concave mirror: f>0. Convex mirror: f<0. Real image: sᵢ>0, inverted, m<0. Virtual: sᵢ<0, upright, m>0." },
+        { name: "Mirror Equation", detail: "1/f=1/sₒ+1/sᵢ. Always solve for sᵢ first, then m=−sᵢ/sₒ. If |m|>1: larger. If |m|<1: smaller." },
+        { name: "Two-Lens System", detail: "Image from lens 1 = object for lens 2. If image 1 is behind lens 2, use sₒ2=negative. m_total=m₁×m₂." },
+        { name: "Makeup Mirror", detail: "Concave, virtual, upright → m=+2. sᵢ=−2sₒ. Plug into mirror eq → find f → R=2f." }
+      ]
+    }
+  ]
+};
